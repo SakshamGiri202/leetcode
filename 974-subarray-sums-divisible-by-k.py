@@ -1,22 +1,31 @@
 class Solution:
     def subarraysDivByK(self, nums: list[int], k: int) -> int:
-        res = 0
+       
+        # bruteforce using for loop and tle occured
+        # count = 0
+        # n = len(nums)
 
-        n = len(nums)
-        sum = 0
-        mp = {0: 1}
+        # for i in range(n):
+        #     currSum = 0
+        #     for j in range(i,n):
+        #         currSum += nums[j]
 
-        for i in range(n):
-            sum += nums[i]
-             
-            rem = sum % k
+        #         if currSum %  k == 0:
+        #             count += 1
 
-            if rem not in mp:
-                mp[rem] = mp.get(rem, 0) + 1
-            else:
-                if rem < 0:
-                    rem += k 
-                res += mp[rem]
-                mp[rem] += 1
+        # return count
 
-        return res
+        count = 0
+        curSum = 0
+        remCount = {0:1}
+
+        for num in nums:
+            curSum += num
+            rem = curSum % k
+
+            count += remCount.get(rem, 0)
+            remCount[rem] = remCount.get(rem, 0) + 1
+
+        return count
+        
+                
