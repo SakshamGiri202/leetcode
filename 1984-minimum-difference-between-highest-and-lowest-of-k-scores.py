@@ -12,7 +12,6 @@ class Solution:
         for i in range(n-k+1):
             diff = nums[i+k-1] - nums[i]
             
-            if diff < minDiff:
-                minDiff = diff
+            minDiff = min(minDiff, diff)
 
         return minDiff
