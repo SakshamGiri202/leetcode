@@ -2,13 +2,15 @@ class Solution:
     def totalFruit(self, fruits: list[int]) -> int:
         n = len(fruits)
 
-        windowState = defaultdict(int)
+        # windowState = defaultdict(int)
+        windowState = {}
         left = 0
         count = 0
 
         for right in range(n):
 
-            windowState[fruits[right]] += 1
+            # windowState[fruits[right]] += 1
+            windowState[fruits[right]] = windowState.get(fruits[right], 0) + 1
 
             while len(windowState) > 2:
 
