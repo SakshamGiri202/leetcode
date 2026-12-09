@@ -1,19 +1,20 @@
 class Solution:
     def uniqueOccurrences(self, arr: list[int]) -> bool:
 
-        mp = {}
+        n = len(arr)
 
-        for i in arr:
-            mp[i] = mp.get(i, 0) + 1
+        freq = {}
 
-        print(mp)
+        for i in range(n):
+            freq[arr[i]] = freq.get(arr[i], 0) + 1
 
         seen = set()
 
-        for i in mp.values():
-            
-            if i in seen:
+        for val in freq.values():
+            if val in seen:
                 return False
-            seen.add(i)
-        
+            else:
+                seen.add(val)
+            
+
         return True
