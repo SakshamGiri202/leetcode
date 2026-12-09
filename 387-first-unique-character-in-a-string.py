@@ -1,13 +1,17 @@
 class Solution:
     def firstUniqChar(self, s: str) -> int:
-        mp = {}
-        
-        for ch in s:
-            mp[ch] = mp.get(ch, 0) + 1
 
-        for idx, val in enumerate(s):
-            if mp[val] == 1:
-                return idx
-                
-        
+        n = len(s)
+
+        count = {}
+
+        for ch in s:
+            count[ch] = count.get(ch, 0) + 1
+
+        print(count)
+
+        for i in range(n):
+            if count[s[i]] == 1:
+                return i
+
         return -1
