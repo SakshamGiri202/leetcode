@@ -1,8 +1,13 @@
 class Solution:
     def reverseWords(self, s: str) -> str:
 
-        words = s.split(' ')
+        listWord = s.split(" ")
+        revWord = []
 
-        reversed_words = [word[::-1] for word in words]
+        for word in listWord:
+            w = word[::-1]
+            revWord.append(w)
 
-        return ' '.join(reversed_words)
+        return " ".join(revWord)
+
+        
