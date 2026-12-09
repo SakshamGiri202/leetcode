@@ -7,13 +7,13 @@ class Solution:
 
         while i < (n-1):
             if nums[i] != nums[i+1]:
-                i += 1
+                pass
             elif nums[i] == nums[i+1]:
                 nums[i] = (nums[i]*2)
                 nums[i+1] = 0
-                i += 1
             else:
                 break
+            i += 1
             
         
         print(nums)
@@ -24,9 +24,6 @@ class Solution:
             if nums[j] != 0:
                 nums[i], nums[j] = nums[j], nums[i]
                 i+=1
-            elif nums[i] == nums[j]:
-                continue
-        
         return nums
 
        
