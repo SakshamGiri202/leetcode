@@ -3,7 +3,9 @@ class Solution:
         
         if len(original) != m*n:
             return []
-        
-        matrix = [original[i : i + n] for i in range(0, len(original), n)]
-        
+
+        matrix = [] 
+        for i in range(0,len(original), n):
+            matrix.append(original[i:i+n])
+
         return matrix
