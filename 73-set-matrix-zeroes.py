@@ -19,22 +19,55 @@ class Solution:
         #                 matrix[k][j] = 0
 
         # better approach without using extra space
-        r = [False] * rows
-        c = [False] * cols
+        # r = [False] * rows
+        # c = [False] * cols
 
+        # for i in range(rows):
+        #     for j in range(cols):
+        #         if matrix[i][j] == 0:
+        #             r[i] = True
+        #             c[j] = True
+
+
+        # for i in range(rows):
+        #     for j in range(cols):
+        #         if r[i] == True or c[j] == True:
+        #             matrix[i][j] = 0
+
+        # optimal approach using in-place algo
+
+        firstRowZero = False
+        firstColZero = False
+
+        # check first row adn col separately
         for i in range(rows):
-            for j in range(cols):
+            if matrix[i][0] == 0:
+                firstColZero = True
+
+        for j in range(cols):
+            if matrix[0][j] == 0:
+                firstRowZero = True
+
+        for i in range(1,rows):
+            for j in range(1,cols):
                 if matrix[i][j] == 0:
-                    r[i] = True
-                    c[j] = True
+                    matrix[i][0] = 0
+                    matrix[0][j] = 0
 
-
-        for i in range(rows):
-            for j in range(cols):
-                if r[i] == True or c[j] == True:
+        for i in range(1,rows):
+            for j in range(1,cols):
+                if matrix[i][0] == 0 or matrix[0][j] == 0:
                     matrix[i][j] = 0
 
-       
+        if firstRowZero:
+            for j in range(cols):
+                matrix[0][j] = 0
+
+        if firstColZero:
+            for i in range(rows):
+                matrix[i][0] = 0
+                
+                
 
         
 
