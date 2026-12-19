@@ -18,17 +18,6 @@ class Solution:
                 maxEle = max(maxEle, matrix[j][i])
             cols_max.append(maxEle)
 
-        
-        
-
-        print(row_min, cols_max)
-        # if rows*cols % 2 == 0:
-        #     for r in row_min:
-        #         if r in cols_max:
-        #             return [r]
-        #         else:
-        #             return []
-        # else:
         for r in row_min:
             if r in cols_max:
                 return [r]
