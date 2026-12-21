@@ -21,34 +21,43 @@ class Solution:
         
         # 2nd optimal approach with 0(1) space complexity
 
+        # n = len(nums)
+
+        # contains1 = False
+
+        # for i in range(n):
+        #     if nums[i] == 1:
+        #         contains1 = True
+            
+        #     if nums[i] <= 0 or nums[i] > n:
+        #         nums[i] = 1
+            
+
+        # if contains1 == False:
+        #     return 1
+
+        # for i in range(n):
+        #     num = abs(nums[i])
+        #     idx = num - 1
+
+        #     if nums[idx] < 0:
+        #         continue
+
+        #     nums[idx] *= -1
+
+        # for i in range(n):
+        #     if nums[i] > 0:
+        #         return (i+1)
+
+        # return (n+1) 
+
+        # 3rd approach set hashmap with 0(n) space
+
         n = len(nums)
+        seen = set(nums)
 
-        contains1 = False
-
-        for i in range(n):
-            if nums[i] == 1:
-                contains1 = True
-            
-            if nums[i] <= 0 or nums[i] > n:
-                nums[i] = 1
-            
-
-        if contains1 == False:
-            return 1
-            
-        for i in range(n):
-            num = abs(nums[i])
-            idx = num - 1
-
-            if nums[idx] < 0:
+        for i in range(1, n+2):
+            if i in seen:
                 continue
-
-            nums[idx] *= -1
-
-        for i in range(n):
-            if nums[i] > 0:
-                return (i+1)
-
-        return (n+1) 
-
-        
+            else:
+                return i
