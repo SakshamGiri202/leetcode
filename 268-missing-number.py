@@ -4,8 +4,6 @@ class Solution:
 
         nums.sort()
 
-        lastEle = nums[-1]
-
         count = 0
 
         for num in nums:
