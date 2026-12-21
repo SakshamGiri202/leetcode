@@ -1,24 +1,30 @@
 class Solution:
     def longestPalindrome(self, s: str) -> int:
+        
         n = len(s)
-        length = 0
-        odd = 0
+
         mp = {}
+
+        count = 0
+
         hasOdd = False
-        for i in s:
-            mp[i] =mp.get(i, 0) + 1
+
+        if n == 1:
+            return 1
+
+        for i in range(n):
+            mp[s[i]] = mp.get(s[i], 0) + 1
 
         print(mp)
 
-        for val in mp.values():
+        for key, val in mp.items():
             if val % 2 == 0:
-                length += val
+                count += val
             else:
-                length += val - 1
+                count += val - 1
                 hasOdd = True
-              
 
         if hasOdd:
-            length += 1
-    
-        return length            
+            count += 1
+        
+        return count
