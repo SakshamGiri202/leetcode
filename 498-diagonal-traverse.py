@@ -1,25 +1,27 @@
-
 class Solution:
     def findDiagonalOrder(self, mat: list[list[int]]) -> list[int]:
-        mp = {}
 
-        for i in range(len(mat)):
-            for j in range(len(mat[0])):
-                key = i + j
+        if not mat:
+            return []
 
-                if key not in mp:
-                    mp[key] = []
+        rows, cols = len(mat), len(mat[0])
+
+        diag = defaultdict(list)
+
+        for r in range(rows):
+            for c in range(cols):
+                diag[r+c].append(mat[r][c])
+        
+        print(diag)
+
+        res = []
+
+        for d in range(rows+cols-1):
+            if d % 2 == 0:
+                res.extend(diag[d][::-1])
+            else:
+                res.extend(diag[d])
+
+        return res
                 
-                mp[key].append(mat[i][j])
-            
-        ans = []
 
-        for key in mp:
-            if key % 2 == 0:
-                mp[key].reverse()
-                print(mp[key])
-            
-            for val in mp[key]:
-                ans.append(val)
-
-        return ans
